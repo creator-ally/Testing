@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aakriti Architects — Interiors &amp; Architecture</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-navy': '#091540',
+            'brand-cobalt': '#1b2cc1',
+            'brand-periwinkle': '#7692ff',
+            'brand-ice': '#abd2fa',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            glass: '0 20px 50px rgba(9, 21, 64, 0.85)',
+            cobaltGlow: '0 24px 65px rgba(27, 44, 193, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-navy: #091540;
+      --brand-cobalt: #1b2cc1;
+      --brand-periwinkle: #7692ff;
+      --brand-ice: #abd2fa;
+    }
+
+    html,
+    body {
+      background-color: var(--brand-navy);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Custom Brand Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #091540;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b2cc1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7692ff;
+    }
+
+    /* Subtle architectural drafting grid */
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(171, 210, 250, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(171, 210, 250, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    /* 3D Concave Panoramic Hero Arc Stage */
+    .pano-stage {
+      perspective: 1200px;
+      perspective-origin: 50% 50%;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .pano-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .pano-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.52s ease,
+        filter 0.52s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    /* Luminous Vertical Center Focal Beam */
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.75; transform: translateX(-50%) scaleX(1); }
+      50% { opacity: 1; transform: translateX(-50%) scaleX(1.35); }
+    }
+    .center-laser-beam {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        #7692ff 18%,
+        #abd2fa 40%,
+        #ffffff 50%,
+        #abd2fa 60%,
+        #7692ff 82%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px rgba(171, 210, 250, 0.85), 0 0 46px rgba(118, 146, 255, 0.7);
+      animation: beamPulse 3.2s ease-in-out infinite;
+    }
+
+    /* 3D Dual-Row Opposite-Direction Moving Reviews Stage */
+    .reviews-perspective {
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .review-row-viewport {
+      overflow: hidden;
+      width: 100%;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .review-row-viewport:active {
+      cursor: grabbing;
+    }
+    .review-row-track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+    }
+    .review-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 1.25rem;
+      padding-right: 1.25rem;
+      transform-style: preserve-3d;
+    }
+    .moving-review-card {
+      flex: 0 0 auto;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      will-change: transform;
+      transition: border-color 0.32s ease, box-shadow 0.32s ease, background-color 0.32s ease;
+    }
+    .moving-review-card.is-focal {
+      border-color: rgba(171, 210, 250, 0.58) !important;
+      box-shadow:
+        0 0 0 1px rgba(118, 146, 255, 0.45),
+        0 0 34px rgba(118, 146, 255, 0.28),
+        0 22px 48px rgba(9, 21, 64, 0.92);
+    }
+
+    /* Rating Progress Bars */
+    .rating-bar-fill {
+      background: linear-gradient(90deg, #1b2cc1 0%, #7692ff 55%, #abd2fa 100%);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pano-card,
+      .center-laser-beam,
+      .reveal,
+      .moving-review-card {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-navy text-white font-sans antialiased selection:bg-brand-cobalt selection:text-white overflow-x-hidden">
+
+  <!-- =========================================================
+       1. FIXED FLOATING NAVIGATION BAR
+  ========================================================== -->
+  <header id="site-header" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-[1380px]">
+    <div class="rounded-full bg-brand-navy/75 backdrop-blur-xl border border-brand-periwinkle/25 shadow-2xl px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-3">
+      <!-- Left: Geometric SVG 'A' Monogram + Brand Label -->
+      <a href="#home" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <svg class="w-8 h-8 md:w-9 md:h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 5L6 43H12.5L24 18.5L35.5 43H42L24 5Z" stroke="#abd2fa" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M16.5 34.5L24 18.5L31.5 34.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M14 34.5H34" stroke="#7692ff" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="24" cy="11.5" r="1.8" fill="#abd2fa" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-bold tracking-[0.2em] text-sm text-white">AAKRITI</span>
+          <span class="text-[9px] font-medium tracking-[0.32em] text-brand-ice/75 mt-0.5">ARCHITECTS</span>
+        </div>
+      </a>
+
+      <!-- Center: Desktop Navigation with Scroll-Spy Solid White Pill -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 px-1.5 py-1 rounded-full bg-brand-navy/60 border border-brand-periwinkle/15">
+        <a href="#home" data-nav-section="home" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-navy transition-all duration-300">Home</a>
+        <a href="#about" data-nav-section="about" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">About Us</a>
+
+        <!-- Placeholder: connect when services.html page is ready -->
+        <a href="services.html" data-placeholder-file="services.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">Services</a>
+
+        <!-- Placeholder: connect when projects.html page is ready -->
+        <a href="projects.html" data-placeholder-file="projects.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">Projects</a>
+
+        <!-- Placeholder: connect when process.html page is ready -->
+        <a href="process.html" data-placeholder-file="process.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">Process</a>
+
+        <a href="#testimonials" data-nav-section="testimonials" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">Testimonials</a>
+
+        <!-- Placeholder: connect when contact.html page is ready -->
+        <a href="contact.html" data-placeholder-file="contact.html" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-white/75 hover:text-white hover:bg-brand-cobalt/35 transition-all duration-300">Contact</a>
+      </nav>
+
+      <!-- Right: Consultation CTA + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          data-open-consultation
+          class="hidden sm:inline-flex group items-center gap-2 pl-4 pr-1.5 py-1 rounded-full bg-white text-brand-navy font-semibold text-xs hover:bg-brand-ice transition-colors shadow-lg"
+        >
+          <span>Consultation</span>
+          <span class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          class="lg:hidden w-9 h-9 rounded-full border border-brand-periwinkle/30 bg-brand-navy/80 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors"
+        >
+          <svg id="icon-menu" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          <svg id="icon-close" class="w-4.5 h-4.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Frosted Mobile Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden mt-2 rounded-3xl bg-brand-navy/95 backdrop-blur-2xl border border-brand-periwinkle/25 p-4 shadow-2xl">
+      <div class="flex flex-col gap-1">
+        <a href="#home" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-brand-navy">Home</a>
+        <a href="#about" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">About Us</a>
+        <!-- Placeholder: connect when services.html page is ready -->
+        <a href="services.html" data-placeholder-file="services.html" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">Services</a>
+        <!-- Placeholder: connect when projects.html page is ready -->
+        <a href="projects.html" data-placeholder-file="projects.html" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">Projects</a>
+        <!-- Placeholder: connect when process.html page is ready -->
+        <a href="process.html" data-placeholder-file="process.html" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">Process</a>
+        <a href="#testimonials" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">Testimonials</a>
+        <!-- Placeholder: connect when contact.html page is ready -->
+        <a href="contact.html" data-placeholder-file="contact.html" data-mobile-link class="px-4 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-brand-cobalt/35 hover:text-white transition-colors">Contact</a>
+      </div>
+      <div class="mt-3 pt-3 border-t border-brand-periwinkle/15">
+        <button type="button" data-open-consultation class="w-full flex items-center justify-between pl-4 pr-1.5 py-2 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">
+          <span>Consultation</span>
+          <span class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION (#home) — ZERO WORDMARK, ZERO TOP GAP
+    ========================================================== -->
+    <section id="home" class="relative w-full bg-brand-navy overflow-x-hidden flex flex-col justify-center pt-20 md:pt-24 pb-12">
+      <!-- Atmospheric Radial Spotlight & Faint Architectural Grid -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div class="arch-grid absolute inset-0"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[840px] h-[440px] rounded-full bg-brand-cobalt/25 blur-[135px]"></div>
+        <div class="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-brand-periwinkle/15 blur-[110px]"></div>
+      </div>
+
+      <!-- Full-Width 3D Curved Panoramic Arc Catalogue Stage -->
+      <div class="relative z-10 w-full">
+        <div
+          id="pano-stage"
+          class="pano-stage relative w-full h-[380px] sm:h-[430px] lg:h-[470px] overflow-hidden cursor-grab active:cursor-grabbing"
+          aria-label="Interactive 3D curved architectural product catalogue"
+        >
+          <!-- Luminous Vertical Center Focal Beam -->
+          <div class="pointer-events-none absolute top-[6%] bottom-[6%] left-1/2 -translate-x-1/2 w-[2px] z-[5] center-laser-beam"></div>
+          <div class="pointer-events-none absolute top-[14%] bottom-[14%] left-1/2 -translate-x-1/2 w-24 z-[1] bg-gradient-to-r from-transparent via-brand-cobalt/40 to-transparent blur-2xl"></div>
+
+          <!-- Top Concave Curved Arc Mask -->
+          <svg aria-hidden="true" viewBox="0 0 1440 86" preserveAspectRatio="none" class="pointer-events-none absolute top-0 inset-x-0 w-full h-11 sm:h-14 lg:h-16 z-30">
+            <path d="M0,0 L1440,0 L1440,6 Q720,84 0,6 Z" fill="#091540" />
+          </svg>
+
+          <!-- Bottom Concave Curved Arc Mask -->
+          <svg aria-hidden="true" viewBox="0 0 1440 86" preserveAspectRatio="none" class="pointer-events-none absolute bottom-0 inset-x-0 w-full h-11 sm:h-14 lg:h-16 z-30">
+            <path d="M0,86 L1440,86 L1440,80 Q720,2 0,80 Z" fill="#091540" />
+          </svg>
+
+          <!-- Left & Right Fade Vignettes -->
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 lg:w-28 z-20 bg-gradient-to-r from-brand-navy via-brand-navy/55 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 lg:w-28 z-20 bg-gradient-to-l from-brand-navy via-brand-navy/55 to-transparent"></div>
+
+          <!-- Floating Outer Prev / Next Controls -->
+          <button
+            type="button"
+            id="pano-prev"
+            aria-label="Previous catalogue item"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-navy/70 backdrop-blur-xl border border-brand-periwinkle/30 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:border-brand-ice hover:text-white transition-all shadow-lg"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
+          <button
+            type="button"
+            id="pano-next"
+            aria-label="Next catalogue item"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-navy/70 backdrop-blur-xl border border-brand-periwinkle/30 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:border-brand-ice hover:text-white transition-all shadow-lg"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+
+          <!-- Dynamic 3D Panoramic Cards Track -->
+          <div id="pano-track" class="pano-track"></div>
+        </div>
+      </div>
+
+      <!-- 3 Physically Overlapping Frosted-Glass Mini Cards -->
+      <div class="relative z-30 -mt-10 md:-mt-14 max-w-4xl lg:max-w-none mx-auto w-full px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-2.5 lg:flex lg:items-end lg:justify-center lg:gap-0">
+          <!-- Left: Experience -->
+          <div class="group relative z-10 lg:w-[268px] lg:translate-y-2 lg:pr-10 bg-brand-navy/85 backdrop-blur-xl border border-brand-periwinkle/30 rounded-2xl p-5 shadow-glass hover:z-40 hover:-translate-y-2 hover:border-brand-ice/70 transition-all duration-300">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-cobalt/30 border border-brand-periwinkle/25 flex items-center justify-center text-brand-ice shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-cobalt/25 border border-brand-periwinkle/30 text-[10px] font-semibold text-brand-ice">Est. 2000</span>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-brand-ice/80 font-medium">Experience</div>
+            <div class="font-display text-3xl font-bold text-white tracking-tight mt-0.5">25+ <span class="text-base font-medium text-brand-ice/80">yrs</span></div>
+            <p class="text-xs text-white/70 mt-1">Architectural &amp; Interior Mastery since 2000</p>
+          </div>
+
+          <!-- Center Elevated Foreground: Product Count (opens Quick-View) -->
+          <button
+            type="button"
+            id="hero-product-card"
+            aria-label="Inspect active catalogue product"
+            class="group relative z-20 text-left lg:w-[300px] lg:-mx-6 lg:-translate-y-4 bg-gradient-to-br from-brand-cobalt/35 via-brand-navy/95 to-brand-navy/95 backdrop-blur-2xl border border-brand-ice/40 rounded-2xl p-5 shadow-cobaltGlow hover:z-40 hover:-translate-y-5 hover:border-brand-ice transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ice"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-cobalt/45 border border-brand-ice/35 flex items-center justify-center text-white shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-navy/85 border border-brand-ice/40 text-[10px] font-semibold text-brand-ice">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-ice animate-pulse"></span>
+                <span id="live-slide-pill">01 / 08 Live</span>
+              </span>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-brand-ice/85 font-medium">Product Count</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span class="font-display text-3xl font-bold text-white tracking-tight">250+</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-periwinkle/20 border border-brand-periwinkle/35 text-brand-ice">Bespoke Pieces</span>
+            </div>
+            <p class="text-xs text-white/70 mt-1">Click to inspect the centered showcase piece</p>
+          </button>
+
+          <!-- Right: Work Locations -->
+          <a
+            href="#about"
+            class="group relative z-10 lg:w-[292px] lg:translate-y-2 lg:pl-10 bg-brand-navy/85 backdrop-blur-xl border border-brand-periwinkle/30 rounded-2xl p-5 shadow-glass hover:z-40 hover:-translate-y-2 hover:border-brand-ice/70 transition-all duration-300 block"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-cobalt/30 border border-brand-periwinkle/25 flex items-center justify-center text-brand-ice shrink-0">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-cobalt/25 border border-brand-periwinkle/30 text-[10px] font-semibold text-brand-ice">HQ</span>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.16em] text-brand-ice/80 font-medium">Work Locations</div>
+            <div class="font-display text-2xl font-bold text-white tracking-tight mt-0.5 leading-tight">Ambala, <span class="text-white/75 font-semibold text-lg">Haryana</span></div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-periwinkle/15 text-brand-ice">Delhi NCR</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-periwinkle/15 text-brand-ice">Chandigarh</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-periwinkle/15 text-brand-ice">Mumbai</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-periwinkle/15 text-brand-ice">Jaipur</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Minimal Bottom-Stage Controls -->
+      <div class="relative z-20 mt-6 flex flex-wrap items-center justify-center gap-3 px-4">
+        <div id="pano-dots" class="flex items-center gap-1.5" aria-label="Catalogue slide indicators"></div>
+
+        <button
+          type="button"
+          id="pano-autoplay-btn"
+          aria-pressed="true"
+          aria-label="Pause or play catalogue auto-rotation"
+          class="w-7 h-7 rounded-full border border-brand-periwinkle/30 bg-brand-navy/80 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors"
+        >
+          <svg id="autoplay-pause-icon" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg id="autoplay-play-icon" class="w-3 h-3 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8V4z" /></svg>
+        </button>
+
+        <span id="active-sku-readout" class="text-xs font-medium text-brand-ice/85 tracking-wide">AK-01 &bull; 01 / 08</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT US SECTION (#about)
+    ========================================================== -->
+    <section id="about" class="scroll-mt-[84px] relative bg-gradient-to-b from-brand-navy via-brand-cobalt/15 to-brand-navy py-24 md:py-32 border-t border-brand-periwinkle/15 overflow-hidden">
+      <div class="pointer-events-none absolute top-24 -left-32 w-[460px] h-[460px] rounded-full bg-brand-cobalt/20 blur-[130px]"></div>
+      <div class="pointer-events-none absolute bottom-12 -right-32 w-[420px] h-[420px] rounded-full bg-brand-periwinkle/15 blur-[120px]"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-[1.5px] bg-brand-periwinkle"></span>
+              <span class="text-xs font-semibold tracking-[0.26em] uppercase text-brand-ice">ABOUT THE STUDIO</span>
+            </div>
+
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.12] tracking-tight">
+              Crafting Quiet Permanence Across India
+            </h2>
+
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Founded in 2000 in <strong class="text-white font-semibold">Ambala, Haryana</strong>, Aakriti Architects unites time-honored Indian craftsmanship with contemporary spatial precision. Every residence, interior sanctuary, and bespoke object is calibrated for natural daylight, tactile honesty, and enduring proportion.
+            </p>
+
+            <!-- 3 Frosted Glass Discipline Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="rounded-2xl bg-brand-navy/70 backdrop-blur-xl border border-brand-periwinkle/25 p-5 hover:border-brand-ice/60 hover:bg-brand-cobalt/15 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-brand-cobalt/35 border border-brand-periwinkle/30 flex items-center justify-center text-brand-ice mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" /></svg>
+                </div>
+                <h3 class="font-display font-semibold text-white text-sm">Architecture</h3>
+                <p class="text-xs text-white/65 mt-1.5 leading-relaxed">Climate-responsive planning, cantilevered volumes, and calm daylight flow.</p>
+              </div>
+
+              <div class="rounded-2xl bg-brand-navy/70 backdrop-blur-xl border border-brand-periwinkle/25 p-5 hover:border-brand-ice/60 hover:bg-brand-cobalt/15 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-brand-cobalt/35 border border-brand-periwinkle/30 flex items-center justify-center text-brand-ice mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>
+                </div>
+                <h3 class="font-display font-semibold text-white text-sm">Luxury Interiors</h3>
+                <p class="text-xs text-white/65 mt-1.5 leading-relaxed">Fluted millwork, acoustic calm, honed stone, and layered architectural glow.</p>
+              </div>
+
+              <div class="rounded-2xl bg-brand-navy/70 backdrop-blur-xl border border-brand-periwinkle/25 p-5 hover:border-brand-ice/60 hover:bg-brand-cobalt/15 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-brand-cobalt/35 border border-brand-periwinkle/30 flex items-center justify-center text-brand-ice mb-4">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+                </div>
+                <h3 class="font-display font-semibold text-white text-sm">Bespoke Objects</h3>
+                <p class="text-xs text-white/65 mt-1.5 leading-relaxed">Precision-fabricated furniture, luminaires, brass consoles, and stair systems.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Editorial Photo + Studio Ethos Badge -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative rounded-3xl overflow-hidden border border-brand-periwinkle/25 shadow-glass bg-brand-cobalt/15 min-h-[420px] sm:min-h-[480px] group">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+                alt="Contemporary architectural interior by Aakriti Architects"
+                class="w-full h-[420px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
+                onerror="window.imgFallback(this, 'STUDIO-01', 'Studio Interior')"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/20 to-transparent"></div>
+
+              <div class="absolute bottom-5 left-5 right-5 backdrop-blur-xl bg-brand-navy/80 border border-brand-periwinkle/35 rounded-2xl p-5 shadow-glass">
+                <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-ice mb-1.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-periwinkle"></span>
+                  <span>Studio Ethos</span>
+                </div>
+                <p class="text-sm text-white/90 leading-relaxed">
+                  &ldquo;Quiet proportion, honest daylight, and materials that age with grace.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 4-Column Milestone Strip -->
+        <div class="reveal mt-20 pt-10 border-t border-brand-periwinkle/15 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div class="font-display font-bold text-3xl sm:text-4xl text-white">2000</div>
+            <p class="text-xs sm:text-sm text-white/65 mt-1.5">Founded</p>
+          </div>
+          <div>
+            <div class="font-display font-bold text-3xl sm:text-4xl text-white">250+</div>
+            <p class="text-xs sm:text-sm text-white/65 mt-1.5">Commissions</p>
+          </div>
+          <div>
+            <div class="font-display font-bold text-3xl sm:text-4xl text-brand-ice">18</div>
+            <p class="text-xs sm:text-sm text-white/65 mt-1.5">Design Awards</p>
+          </div>
+          <div>
+            <div class="font-display font-bold text-3xl sm:text-4xl text-white">12+</div>
+            <p class="text-xs sm:text-sm text-white/65 mt-1.5">Cities Served</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. REVIEWS & TESTIMONIALS SECTION (#testimonials)
+            3D CURVED DUAL-ROW OPPOSITE-DIRECTION MOVING STAGE
+    ========================================================== -->
+    <section id="testimonials" class="scroll-mt-[84px] relative bg-brand-navy py-24 md:py-28 border-t border-brand-periwinkle/15 overflow-hidden">
+      <!-- Ambient Backdrop Glow -->
+      <div class="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-brand-cobalt/20 blur-[150px]"></div>
+
+      <!-- A. Section Header + Compact Rating & Control Dock -->
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 mb-8 md:mb-10">
+        <div class="reveal max-w-3xl mb-8">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-[1.5px] bg-brand-periwinkle"></span>
+            <span class="text-xs font-semibold tracking-[0.26em] uppercase text-brand-ice">CLIENT STORIES &amp; REVIEWS</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.12] tracking-tight">
+            Trusted by homeowners &amp; brands across India.
+          </h2>
+        </div>
+
+        <!-- Rating & Control Dock -->
+        <div class="reveal rounded-3xl bg-[#0e1d58]/70 backdrop-blur-xl border border-brand-periwinkle/25 p-6 md:p-7 shadow-glass grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Left: Giant 4.9 / 5.0 Score -->
+          <div class="lg:col-span-3 lg:border-r lg:border-brand-periwinkle/15 lg:pr-6">
+            <div class="flex items-baseline gap-2">
+              <span id="avgRatingDisplay" class="font-display font-bold text-5xl text-white tracking-tight">4.9</span>
+              <span class="text-white/55 text-lg">/ 5.0</span>
+            </div>
+            <div class="flex items-center gap-1 mt-2 text-brand-ice" aria-label="4.9 out of 5 stars">
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              <svg class="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
+            <p class="text-xs text-white/75 mt-2">
+              Based on <span id="totalReviewsCount" class="text-white font-semibold">184</span> verified reviews
+            </p>
+          </div>
+
+          <!-- Middle: 5★–1★ Gradient Bars -->
+          <div id="rating-bars" class="lg:col-span-4 space-y-2 text-xs lg:border-r lg:border-brand-periwinkle/15 lg:pr-6">
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-brand-ice font-medium">5&#9733;</span>
+              <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div data-bar-star="5" class="rating-bar-fill h-full rounded-full transition-all duration-500" style="width: 92%"></div></div>
+              <span data-pct-star="5" class="w-8 text-right text-white/75">92%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-brand-ice font-medium">4&#9733;</span>
+              <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div data-bar-star="4" class="rating-bar-fill h-full rounded-full transition-all duration-500" style="width: 6%"></div></div>
+              <span data-pct-star="4" class="w-8 text-right text-white/75">6%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-brand-ice font-medium">3&#9733;</span>
+              <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div data-bar-star="3" class="rating-bar-fill h-full rounded-full transition-all duration-500" style="width: 2%"></div></div>
+              <span data-pct-star="3" class="w-8 text-right text-white/75">2%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-brand-ice font-medium">2&#9733;</span>
+              <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div data-bar-star="2" class="rating-bar-fill h-full rounded-full transition-all duration-500" style="width: 0%"></div></div>
+              <span data-pct-star="2" class="w-8 text-right text-white/75">0%</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 text-brand-ice font-medium">1&#9733;</span>
+              <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div data-bar-star="1" class="rating-bar-fill h-full rounded-full transition-all duration-500" style="width: 0%"></div></div>
+              <span data-pct-star="1" class="w-8 text-right text-white/75">0%</span>
+            </div>
+          </div>
+
+          <!-- Right: Write a Review + Category Filters + Motion Controls -->
+          <div class="lg:col-span-5 flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-open-review-modal
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-brand-navy font-semibold text-xs sm:text-sm hover:bg-brand-ice transition-colors shadow-lg"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                <span>Write a Review</span>
+              </button>
+
+              <button
+                type="button"
+                id="reviews-play-toggle"
+                aria-pressed="true"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-brand-periwinkle/35 bg-brand-navy/70 text-brand-ice text-xs font-semibold hover:bg-brand-cobalt hover:text-white transition-colors"
+              >
+                <svg id="reviews-pause-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                <svg id="reviews-play-icon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8V4z" /></svg>
+                <span id="reviews-play-label">Pause</span>
+              </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5" id="review-filters">
+              <button type="button" data-filter="all" class="review-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-navy transition-all">All Reviews</button>
+              <button type="button" data-filter="Residential" class="review-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-navy/70 text-brand-ice border border-brand-periwinkle/25 hover:border-brand-ice transition-all">Residential</button>
+              <button type="button" data-filter="Interiors" class="review-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-navy/70 text-brand-ice border border-brand-periwinkle/25 hover:border-brand-ice transition-all">Interiors</button>
+              <button type="button" data-filter="Commercial" class="review-filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-brand-navy/70 text-brand-ice border border-brand-periwinkle/25 hover:border-brand-ice transition-all">Commercial</button>
+            </div>
+
+            <!-- Legend Micro-Pills -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] text-white/60">
+              <span class="px-2 py-0.5 rounded-full bg-brand-cobalt/25 border border-brand-periwinkle/25 text-brand-ice">&larr; Row 1</span>
+              <span class="px-2 py-0.5 rounded-full bg-brand-cobalt/25 border border-brand-periwinkle/25 text-brand-ice">Row 2 &rarr;</span>
+              <span>Hover to pause &bull; Drag to scrub &bull; Click to read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Full-Bleed 3D Curved Dual-Row Moving Reviews Stage -->
+      <div id="reviews-stage" class="relative w-full overflow-hidden py-12 md:py-16">
+        <!-- Deep Radial Royal-Cobalt Atmospheric Glow -->
+        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[920px] h-[540px] rounded-full bg-brand-cobalt/30 blur-[140px]"></div>
+        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[360px] rounded-full bg-brand-periwinkle/15 blur-[110px]"></div>
+
+        <!-- Subtle Vertical Center Focal Beam -->
+        <div class="pointer-events-none absolute top-[6%] bottom-[6%] left-1/2 -translate-x-1/2 w-px z-[2] bg-gradient-to-b from-transparent via-brand-ice/45 to-transparent"></div>
+        <div class="pointer-events-none absolute top-[12%] bottom-[12%] left-1/2 -translate-x-1/2 w-24 z-[1] bg-gradient-to-r from-transparent via-brand-periwinkle/15 to-transparent blur-2xl"></div>
+
+        <!-- Top Concave Curved Arc SVG Mask -->
+        <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" class="pointer-events-none absolute top-0 inset-x-0 w-full h-8 sm:h-11 lg:h-12 z-20">
+          <path d="M0,0 L1440,0 L1440,4 Q720,58 0,4 Z" fill="#091540" />
+        </svg>
+
+        <!-- Bottom Concave Curved Arc SVG Mask -->
+        <svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" class="pointer-events-none absolute bottom-0 inset-x-0 w-full h-8 sm:h-11 lg:h-12 z-20">
+          <path d="M0,60 L1440,60 L1440,56 Q720,2 0,56 Z" fill="#091540" />
+        </svg>
+
+        <!-- Left & Right Smooth Fade Edge Masks -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 lg:w-36 z-20 bg-gradient-to-r from-brand-navy via-brand-navy/65 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 lg:w-36 z-20 bg-gradient-to-l from-brand-navy via-brand-navy/65 to-transparent"></div>
+
+        <!-- Two 3D Panoramic Tracks Moving in Opposite Directions -->
+        <div class="relative z-10 flex flex-col gap-6 md:gap-8">
+          <!-- Row 1: Moves Right -> Left -->
+          <div class="reviews-perspective">
+            <div id="review-row-1-viewport" class="review-row-viewport py-3" aria-label="Client reviews row 1 moving left">
+              <div id="review-row-1-track" class="review-row-track">
+                <div id="review-row-1-group-a" class="review-group"></div>
+                <div id="review-row-1-group-b" class="review-group" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Moves Left -> Right -->
+          <div class="reviews-perspective">
+            <div id="review-row-2-viewport" class="review-row-viewport py-3" aria-label="Client reviews row 2 moving right">
+              <div id="review-row-2-track" class="review-row-track">
+                <div id="review-row-2-group-a" class="review-group"></div>
+                <div id="review-row-2-group-b" class="review-group" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       5. FOOTER
+  ========================================================== -->
+  <footer class="bg-[#060f30] border-t border-brand-periwinkle/20 text-white/75">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <a href="#home" class="flex items-center gap-3">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 5L6 43H12.5L24 18.5L35.5 43H42L24 5Z" stroke="#abd2fa" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M16.5 34.5L24 18.5L31.5 34.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 34.5H34" stroke="#7692ff" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="font-display font-bold tracking-[0.2em] text-white text-sm">AAKRITI</div>
+            <div class="text-[9px] tracking-[0.32em] uppercase text-brand-ice/75">ARCHITECTS</div>
+          </div>
+        </a>
+        <p class="text-xs text-white/60 leading-relaxed max-w-xs">
+          Ambala, Haryana &bull; Serving India since 2000 with calm, enduring architecture and bespoke interiors.
+        </p>
+        <button type="button" data-open-consultation class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-periwinkle/30 text-xs font-semibold text-white hover:bg-brand-cobalt hover:border-brand-cobalt transition-colors">
+          Book Consultation &rarr;
+        </button>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-4">Explore</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-4">Pages</h3>
+        <ul class="space-y-2.5 text-sm">
+          <!-- Placeholder: connect when services.html page is ready -->
+          <li><a href="services.html" data-placeholder-file="services.html" class="hover:text-white transition-colors">Services</a></li>
+          <!-- Placeholder: connect when projects.html page is ready -->
+          <li><a href="projects.html" data-placeholder-file="projects.html" class="hover:text-white transition-colors">Projects</a></li>
+          <!-- Placeholder: connect when process.html page is ready -->
+          <li><a href="process.html" data-placeholder-file="process.html" class="hover:text-white transition-colors">Process</a></li>
+          <!-- Placeholder: connect when contact.html page is ready -->
+          <li><a href="contact.html" data-placeholder-file="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold tracking-[0.2em] uppercase text-white mb-4">Contact</h3>
+        <ul class="space-y-2 text-sm text-white/65">
+          <li class="text-white/90 font-medium">Ambala, Haryana &bull; Serving India</li>
+          <li><a href="mailto:studio@aakritiarchitects.in" class="text-brand-ice hover:text-white transition-colors text-xs">studio@aakritiarchitects.in</a></li>
+          <li class="text-xs">+91 171 264 0025</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-brand-periwinkle/15">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p>&copy; 2026 Aakriti Architects. All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-brand-navy border border-brand-periwinkle/40" title="#091540"></span>
+          <span class="w-3 h-3 rounded-full bg-brand-cobalt" title="#1b2cc1"></span>
+          <span class="w-3 h-3 rounded-full bg-brand-periwinkle" title="#7692ff"></span>
+          <span class="w-3 h-3 rounded-full bg-brand-ice" title="#abd2fa"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[70] max-w-sm w-[calc(100%-3rem)] px-5 py-3.5 rounded-2xl bg-[#0e1d58]/95 backdrop-blur-xl border border-brand-periwinkle/35 text-sm text-white shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300 flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-ice shrink-0"></span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: CATALOGUE QUICK-VIEW
+  ========================================================== -->
+  <div id="quickview-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-navy/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="modal-panel relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0e1d58]/95 backdrop-blur-2xl border border-brand-periwinkle/30 shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <button type="button" data-close-modal="quickview-modal" aria-label="Close quick-view" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-brand-navy/80 border border-brand-periwinkle/35 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="md:col-span-6 relative min-h-[260px] md:min-h-[450px] bg-gradient-to-br from-brand-cobalt/35 to-brand-navy overflow-hidden">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent"></div>
+        <div class="absolute bottom-4 left-4 flex items-center gap-2">
+          <span id="qv-sku" class="px-3 py-1 rounded-full bg-brand-navy/85 border border-brand-ice/35 text-xs font-semibold text-white">AK-01</span>
+          <span id="qv-category" class="px-3 py-1 rounded-full bg-brand-cobalt/75 text-xs font-medium text-brand-ice">Interiors</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-brand-ice">Catalogue Specification</span>
+          <h3 id="qv-title" class="font-display font-bold text-2xl text-white mt-1.5">Fluted Oak Lounge</h3>
+          <p id="qv-summary" class="text-sm text-white/75 leading-relaxed mt-3"></p>
+
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <div class="rounded-xl bg-brand-navy/65 border border-brand-periwinkle/20 p-3">
+              <div class="text-[10px] uppercase tracking-wider text-brand-ice">Dimensions</div>
+              <div id="qv-dimensions" class="text-xs sm:text-sm font-semibold text-white mt-0.5">—</div>
+            </div>
+            <div class="rounded-xl bg-brand-navy/65 border border-brand-periwinkle/20 p-3">
+              <div class="text-[10px] uppercase tracking-wider text-brand-ice">Lead Time</div>
+              <div id="qv-leadtime" class="text-xs sm:text-sm font-semibold text-white mt-0.5">—</div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-white/70">Material Finish</span>
+              <span id="qv-finish-name" class="text-white font-semibold">—</span>
+            </div>
+            <div id="qv-finishes" class="flex items-center gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-brand-periwinkle/20">
+          <button type="button" id="qv-quote-btn" class="w-full py-3 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">
+            Request Quote / Consultation
+          </button>
+          <div class="flex items-center gap-3">
+            <button type="button" id="qv-prev" class="flex-1 py-2 rounded-full border border-brand-periwinkle/30 text-xs font-medium text-brand-ice hover:bg-brand-cobalt/40 hover:text-white transition-colors">&larr; Previous</button>
+            <button type="button" id="qv-next" class="flex-1 py-2 rounded-full border border-brand-periwinkle/30 text-xs font-medium text-brand-ice hover:bg-brand-cobalt/40 hover:text-white transition-colors">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: REVIEW DETAIL MODAL
+  ========================================================== -->
+  <div id="review-detail-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-navy/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="rd-author">
+    <div class="modal-panel relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0e1d58]/95 backdrop-blur-2xl border border-brand-periwinkle/35 shadow-2xl overflow-hidden">
+      <button type="button" data-close-modal="review-detail-modal" aria-label="Close review detail" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-brand-navy/80 border border-brand-periwinkle/35 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div id="rd-photo-wrap" class="hidden relative h-48 w-full bg-brand-navy overflow-hidden">
+        <img id="rd-photo" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0e1d58] via-transparent to-transparent"></div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-brand-cobalt/35 border border-brand-periwinkle/35 text-[11px] font-semibold text-brand-ice uppercase tracking-wider">Verified Client</span>
+          <span id="rd-category" class="px-3 py-1 rounded-full bg-brand-navy/70 border border-brand-periwinkle/25 text-[11px] font-medium text-white/85">Interiors</span>
+        </div>
+
+        <div id="rd-stars" class="flex items-center gap-1 text-brand-ice"></div>
+
+        <blockquote id="rd-quote" class="font-display text-lg sm:text-xl text-white leading-relaxed font-medium"></blockquote>
+
+        <div class="pt-4 border-t border-brand-periwinkle/20 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="rd-initials" class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-cobalt to-brand-periwinkle flex items-center justify-center font-bold text-sm text-white">AS</div>
+            <div>
+              <div id="rd-author" class="font-semibold text-white text-sm">Ananya Sharma</div>
+              <div id="rd-meta" class="text-xs text-brand-ice/75">Chandigarh &bull; 2025</div>
+            </div>
+          </div>
+          <div id="rd-scope" class="text-xs text-white/60 text-right"></div>
+        </div>
+
+        <button type="button" id="rd-consult-btn" class="w-full py-3 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">
+          Book Similar Consultation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CONSULTATION MODAL
+  ========================================================== -->
+  <div id="consultation-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-navy/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+    <div class="modal-panel relative w-full max-w-lg rounded-3xl bg-[#0e1d58]/95 backdrop-blur-2xl border border-brand-periwinkle/30 p-6 sm:p-8 shadow-2xl">
+      <button type="button" data-close-modal="consultation-modal" aria-label="Close consultation modal" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-brand-periwinkle/30 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div id="consult-form-wrap">
+        <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-brand-ice">Studio Consultation</span>
+        <h3 id="consult-modal-title" class="font-display font-bold text-2xl text-white mt-1">Start your project</h3>
+        <p class="text-sm text-white/70 mt-1 mb-5">Share your vision and our Ambala studio will call back within 24 hours.</p>
+
+        <form id="consultation-form" class="space-y-4" novalidate>
+          <div>
+            <label for="c-name" class="block text-xs font-medium text-brand-ice mb-1.5">Full Name *</label>
+            <input id="c-name" type="text" required placeholder="e.g. Rohan Mehta" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+          <div>
+            <label for="c-contact" class="block text-xs font-medium text-brand-ice mb-1.5">Email or Phone *</label>
+            <input id="c-contact" type="text" required placeholder="name@email.com / +91 98120 00000" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-type" class="block text-xs font-medium text-brand-ice mb-1.5">Project Type</label>
+              <select id="c-type" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-brand-periwinkle/30 text-white text-sm focus:outline-none focus:border-brand-ice">
+                <option value="Residential">Residential</option>
+                <option value="Interiors">Interiors</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Bespoke Catalogue Item">Bespoke Catalogue Item</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-city" class="block text-xs font-medium text-brand-ice mb-1.5">City</label>
+              <input id="c-city" type="text" placeholder="e.g. Ambala / Delhi NCR" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+            </div>
+          </div>
+          <div>
+            <label for="c-ref" class="block text-xs font-medium text-brand-ice mb-1.5">Subject / SKU Note</label>
+            <input id="c-ref" type="text" placeholder="Optional SKU & Title" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+          <div>
+            <label for="c-message" class="block text-xs font-medium text-brand-ice mb-1.5">Message</label>
+            <textarea id="c-message" rows="3" placeholder="Tell us about your site, scale, and timeline..." class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice"></textarea>
+          </div>
+          <p id="consult-error" class="text-xs text-brand-ice hidden">Please enter your full name and email or phone.</p>
+          <button type="submit" class="w-full py-3 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">
+            Request Consultation
+          </button>
+        </form>
+      </div>
+
+      <div id="consult-success" class="hidden text-center py-6">
+        <div class="w-14 h-14 mx-auto rounded-full bg-brand-cobalt/40 border border-brand-ice/50 flex items-center justify-center text-brand-ice mb-4">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h4 class="font-display font-bold text-xl text-white">Consultation Scheduled</h4>
+        <p class="text-sm text-white/75 mt-2 max-w-xs mx-auto">Thank you. Our senior architects will call you back within 24 hours.</p>
+        <button type="button" data-close-modal="consultation-modal" class="mt-6 px-6 py-2.5 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: WRITE A REVIEW MODAL
+  ========================================================== -->
+  <div id="review-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-navy/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal-panel relative w-full max-w-lg rounded-3xl bg-[#0e1d58]/95 backdrop-blur-2xl border border-brand-periwinkle/30 p-6 sm:p-8 shadow-2xl">
+      <button type="button" data-close-modal="review-modal" aria-label="Close review modal" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-brand-periwinkle/30 text-brand-ice flex items-center justify-center hover:bg-brand-cobalt hover:text-white transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-brand-ice">Share Your Story</span>
+      <h3 id="review-modal-title" class="font-display font-bold text-2xl text-white mt-1">Write a Review</h3>
+      <p class="text-sm text-white/70 mt-1 mb-5">Your review will join the live moving showcase immediately.</p>
+
+      <form id="review-form" class="space-y-4" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="r-name" class="block text-xs font-medium text-brand-ice mb-1.5">Name *</label>
+            <input id="r-name" type="text" required placeholder="e.g. Kabir Verma" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+          <div>
+            <label for="r-city" class="block text-xs font-medium text-brand-ice mb-1.5">City *</label>
+            <input id="r-city" type="text" required placeholder="e.g. Chandigarh" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div>
+            <label for="r-category" class="block text-xs font-medium text-brand-ice mb-1.5">Category</label>
+            <select id="r-category" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-brand-periwinkle/30 text-white text-sm focus:outline-none focus:border-brand-ice">
+              <option value="Residential">Residential</option>
+              <option value="Interiors">Interiors</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+          </div>
+          <div>
+            <span class="block text-xs font-medium text-brand-ice mb-1.5">Star Rating</span>
+            <div id="star-picker" class="flex items-center gap-1" role="group" aria-label="Select 1 to 5 stars">
+              <button type="button" data-star="1" class="star-btn text-brand-ice" aria-label="1 star"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>
+              <button type="button" data-star="2" class="star-btn text-brand-ice" aria-label="2 stars"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>
+              <button type="button" data-star="3" class="star-btn text-brand-ice" aria-label="3 stars"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>
+              <button type="button" data-star="4" class="star-btn text-brand-ice" aria-label="4 stars"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>
+              <button type="button" data-star="5" class="star-btn text-brand-ice" aria-label="5 stars"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="r-scope" class="block text-xs font-medium text-brand-ice mb-1.5">Project Scope</label>
+            <input id="r-scope" type="text" placeholder="e.g. Full Villa Interiors" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice" />
+          </div>
+          <div>
+            <label for="r-size" class="block text-xs font-medium text-brand-ice mb-1.5">Card Size</label>
+            <select id="r-size" class="w-full px-4 py-2.5 rounded-xl bg-brand-navy border border-brand-periwinkle/30 text-white text-sm focus:outline-none focus:border-brand-ice">
+              <option value="wide">Wide Highlight</option>
+              <option value="medium">Medium Editorial</option>
+              <option value="compact">Compact Tile</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="r-quote" class="block text-xs font-medium text-brand-ice mb-1.5">Your Review *</label>
+          <textarea id="r-quote" rows="3" required placeholder="Share your experience with Aakriti Architects..." class="w-full px-4 py-2.5 rounded-xl bg-brand-navy/70 border border-brand-periwinkle/30 text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-brand-ice"></textarea>
+        </div>
+
+        <p id="review-error" class="text-xs text-brand-ice hidden">Please complete your name, city, and review text.</p>
+        <button type="submit" class="w-full py-3 rounded-full bg-white text-brand-navy font-semibold text-sm hover:bg-brand-ice transition-colors">
+          Publish Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULAR VANILLA JAVASCRIPT (NO REACT, NO BUILD STEPS)
+  ========================================================== -->
+  <script>
+    /* Crisp Architectural Blueprint SVG Fallback Helper */
+    window.imgFallback = function (imgEl, code, label) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      const safeCode = String(code || 'AK-00').replace(/[<>&"']/g, '');
+      const safeLabel = String(label || 'AAKRITI ARCHITECTS').replace(/[<>&"']/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+        <defs>
+          <pattern id="bpGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M36 0H0V36" fill="none" stroke="#7692ff" stroke-opacity="0.22" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="800" fill="#091540"/>
+        <rect width="600" height="800" fill="url(#bpGrid)"/>
+        <rect x="88" y="160" width="424" height="390" fill="#1b2cc1" fill-opacity="0.16" stroke="#7692ff" stroke-opacity="0.6" stroke-width="2"/>
+        <line x1="88" y1="355" x2="512" y2="355" stroke="#abd2fa" stroke-opacity="0.45" stroke-dasharray="7 7"/>
+        <line x1="300" y1="160" x2="300" y2="550" stroke="#abd2fa" stroke-opacity="0.35" stroke-dasharray="7 7"/>
+        <text x="300" y="618" text-anchor="middle" fill="#abd2fa" font-family="sans-serif" font-weight="700" font-size="22" letter-spacing="5">${safeCode}</text>
+        <text x="300" y="654" text-anchor="middle" fill="#ffffff" fill-opacity="0.8" font-family="sans-serif" font-size="15" letter-spacing="3">${safeLabel}</text>
+      </svg>`;
+      imgEl.onerror = null;
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+
+    /* Editable Hero Catalogue Items (AK-01 to AK-08) */
+    const CATALOGUE_ITEMS = [
+      {
+        sku: 'AK-01',
+        title: 'Fluted Oak Lounge',
+        category: 'Interiors',
+        dimensions: '2600 × 980 × 740 mm',
+        leadTime: '6–8 Weeks',
+        description: 'A tranquil lounge ensemble uniting vertical fluted white oak paneling, deep low seating, and concealed perimeter grazing light.',
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Midnight Ash', hex: '#091540' },
+          { name: 'Cobalt Lacquer', hex: '#1b2cc1' },
+          { name: 'Ice Oak', hex: '#abd2fa' },
+        ],
+      },
+      {
+        sku: 'AK-02',
+        title: 'Travertine Monolith Island',
+        category: 'Interiors',
+        dimensions: '3200 × 1100 × 900 mm',
+        leadTime: '8–10 Weeks',
+        description: 'Sculpted from honed monolithic travertine slabs with shadow-gap brass reveals and integrated flush prep engineering.',
+        image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Sky Travertine', hex: '#abd2fa' },
+          { name: 'Periwinkle Vein', hex: '#7692ff' },
+          { name: 'Deep Navy Stone', hex: '#091540' },
+        ],
+      },
+      {
+        sku: 'AK-03',
+        title: 'Halo Linear Pendant',
+        category: 'Lighting',
+        dimensions: 'Ø 1200 × 44 mm',
+        leadTime: '3–4 Weeks',
+        description: 'Minimalist suspended ring luminaire engineered to wash dining tables and double-height foyers in crisp, glare-free illumination.',
+        image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Ice Silver', hex: '#abd2fa' },
+          { name: 'Periwinkle Ring', hex: '#7692ff' },
+          { name: 'Midnight Matte', hex: '#091540' },
+        ],
+      },
+      {
+        sku: 'AK-04',
+        title: 'Louvered Timber Facade',
+        category: 'Architecture',
+        dimensions: 'Custom Elevation Module',
+        leadTime: '10–14 Weeks',
+        description: 'Operable vertical timber louvers calibrated to soften harsh afternoon sun while preserving natural cross-ventilation.',
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Midnight Cedar', hex: '#091540' },
+          { name: 'Cobalt Anodized', hex: '#1b2cc1' },
+          { name: 'Mist Glass', hex: '#abd2fa' },
+        ],
+      },
+      {
+        sku: 'AK-05',
+        title: 'Sculptural Spiral Stair',
+        category: 'Architecture',
+        dimensions: 'Custom Floor-to-Floor',
+        leadTime: '12–16 Weeks',
+        description: 'A continuous helical architectural centerpiece fabricated with concealed steel stringers and razor-thin balustrade geometry.',
+        image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Midnight Spine', hex: '#091540' },
+          { name: 'Periwinkle Edge', hex: '#7692ff' },
+          { name: 'Ice Tread', hex: '#abd2fa' },
+        ],
+      },
+      {
+        sku: 'AK-06',
+        title: 'Acoustic Felt Wall System',
+        category: 'Commercial',
+        dimensions: '600 × 2400 mm Modules',
+        leadTime: '4–5 Weeks',
+        description: 'Precision-cut modular wall fins designed to quiet executive suites and creative studios without sacrificing visual rhythm.',
+        image: 'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Midnight Acoustic', hex: '#091540' },
+          { name: 'Royal Cobalt', hex: '#1b2cc1' },
+          { name: 'Sky Ice', hex: '#abd2fa' },
+        ],
+      },
+      {
+        sku: 'AK-07',
+        title: 'Brass Arched Console',
+        category: 'Bespoke Objects',
+        dimensions: '1800 × 420 × 840 mm',
+        leadTime: '5–6 Weeks',
+        description: 'Hand-finished entry console defined by twin structural arches and a slender honed stone tabletop.',
+        image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Ice Tint', hex: '#abd2fa' },
+          { name: 'Periwinkle Frame', hex: '#7692ff' },
+          { name: 'Midnight Base', hex: '#091540' },
+        ],
+      },
+      {
+        sku: 'AK-08',
+        title: 'Cantilever Courtyard Pavilion',
+        category: 'Architecture',
+        dimensions: '7.2 m × 5.4 m Footprint',
+        leadTime: '14–18 Weeks',
+        description: 'A floating garden pavilion hovering over shallow reflective water to dissolve the boundary between interior and sky.',
+        image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85',
+        finishes: [
+          { name: 'Night Concrete', hex: '#091540' },
+          { name: 'Cobalt Pool', hex: '#1b2cc1' },
+          { name: 'Ice Glazing', hex: '#abd2fa' },
+        ],
+      },
+    ];
+
+    /* Editable 12 Rich Indian Client Reviews across 5 Distinct Sizes & 2 Rows */
+    const REVIEWS = [
+      // Row 1 (moves Right -> Left)
+      {
+        id: 'rv-1',
+        row: 1,
+        size: 'wide',
+        name: 'Ananya Sharma',
+        initials: 'AS',
+        city: 'Chandigarh',
+        year: '2025',
+        category: 'Interiors',
+        scope: 'Full Residence Interiors',
+        rating: 5,
+        quote: 'From fluted oak reception paneling to halo linear lighting, our Chandigarh residence feels serene, tailored, and unmistakably ours.',
+      },
+      {
+        id: 'rv-2',
+        row: 1,
+        size: 'mini',
+        name: 'Karan Mehta',
+        initials: 'KM',
+        city: 'Gurugram',
+        year: '2025',
+        category: 'Commercial',
+        scope: 'Studio Fit-Out',
+        rating: 5,
+        quote: 'Zero clutter, razor-sharp detailing, delivered two weeks early.',
+      },
+      {
+        id: 'rv-3',
+        row: 1,
+        size: 'tall',
+        name: 'Rohan & Meera Kapoor',
+        initials: 'RK',
+        city: 'Delhi NCR',
+        year: '2024',
+        category: 'Residential',
+        scope: 'Duplex Residence',
+        rating: 5,
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80',
+        quote: 'They carved natural daylight into every corner of our duplex. Guests stop in the double-height living room every single time.',
+      },
+      {
+        id: 'rv-4',
+        row: 1,
+        size: 'medium',
+        name: 'Priya Verma',
+        initials: 'PV',
+        city: 'Ambala',
+        year: '2025',
+        category: 'Residential',
+        scope: 'Courtyard Villa',
+        rating: 5,
+        quote: 'Our courtyard villa balances traditional ventilation with clean concrete planes. Working with Aakriti felt calm from blueprint to handover.',
+      },
+      {
+        id: 'rv-5',
+        row: 1,
+        size: 'compact',
+        name: 'Vikramaditya Joshi',
+        initials: 'VJ',
+        city: 'Jaipur',
+        year: '2024',
+        category: 'Commercial',
+        scope: 'Flagship Gallery',
+        rating: 4,
+        quote: 'Thoughtful spatial zoning turned our flagship gallery into an effortless, unhurried experience.',
+      },
+      {
+        id: 'rv-6',
+        row: 1,
+        size: 'wide',
+        name: 'Neha & Siddharth Malhotra',
+        initials: 'NM',
+        city: 'Mumbai',
+        year: '2025',
+        category: 'Interiors',
+        scope: 'Sea-View Apartment',
+        rating: 5,
+        quote: 'Travertine floors, concealed walnut storage, and acoustic balance that actually quiets marine drive traffic—their material library is unmatched.',
+      },
+      // Row 2 (moves Left -> Right)
+      {
+        id: 'rv-7',
+        row: 2,
+        size: 'tall',
+        name: 'Arjun Singhania',
+        initials: 'AS',
+        city: 'Panchkula',
+        year: '2025',
+        category: 'Residential',
+        scope: 'Modern Villa',
+        rating: 5,
+        image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80',
+        quote: 'From cantilevered balconies to warm indirect facade lighting, our home looks extraordinary at dusk and breathes effortlessly all summer.',
+      },
+      {
+        id: 'rv-8',
+        row: 2,
+        size: 'compact',
+        name: 'Dr. Kavita Rao',
+        initials: 'KR',
+        city: 'Noida',
+        year: '2024',
+        category: 'Interiors',
+        scope: 'Boutique Clinic',
+        rating: 5,
+        quote: 'Our clinic lobby feels like a tranquil boutique retreat—patients comment on the calm immediately.',
+      },
+      {
+        id: 'rv-9',
+        row: 2,
+        size: 'wide',
+        name: 'Devika Nair',
+        initials: 'DN',
+        city: 'Mumbai',
+        year: '2024',
+        category: 'Commercial',
+        scope: '6,000 sq ft HQ',
+        rating: 5,
+        quote: 'Aakriti redesigned our 6,000 sq ft creative headquarters with modular timber pods and acoustic glazing. Team collaboration transformed overnight.',
+      },
+      {
+        id: 'rv-10',
+        row: 2,
+        size: 'mini',
+        name: 'Raghav Bansal',
+        initials: 'RB',
+        city: 'Ambala',
+        year: '2025',
+        category: 'Residential',
+        scope: 'Private Home',
+        rating: 5,
+        quote: 'Pure spatial poetry—worth every rupee and every week.',
+      },
+      {
+        id: 'rv-11',
+        row: 2,
+        size: 'medium',
+        name: 'Simran Gill',
+        initials: 'SG',
+        city: 'Ludhiana',
+        year: '2025',
+        category: 'Interiors',
+        scope: 'Custom Interiors',
+        rating: 5,
+        quote: 'Custom brass hardware, fluted smoked-oak wardrobes, and zero hidden costs. Their site supervision kept finish tolerances immaculate.',
+      },
+      {
+        id: 'rv-12',
+        row: 2,
+        size: 'tall',
+        name: 'Aditya & Tanya Oberoi',
+        initials: 'AO',
+        city: 'Dehradun',
+        year: '2024',
+        category: 'Residential',
+        scope: 'Hillside Pavilion',
+        rating: 4,
+        image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80',
+        quote: 'A hillside pavilion framed around the deodar canopy—Aakriti respected the terrain instead of fighting it.',
+      },
+    ];
+
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         Helpers: Toast & Escape HTML & Stars SVG
+      --------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        }, 3600);
+      }
+
+      function escapeHtml(str) {
+        const d = document.createElement('div');
+        d.textContent = String(str || '');
+        return d.innerHTML;
+      }
+
+      function renderStars(count, sizeCls = 'w-3.5 h-3.5') {
+        const full = `<svg class="${sizeCls} fill-current text-brand-ice" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`;
+        const empty = `<svg class="${sizeCls} fill-current text-brand-periwinkle/30" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`;
+        const n = Math.max(0, Math.min(5, Math.round(count)));
+        return full.repeat(n) + empty.repeat(5 - n);
+      }
+
+      /* ---------------------------------------------------------
+         1. Navigation Scroll-Spy (Exact Bounding Rect at 0.38vh)
+      --------------------------------------------------------- */
+      const navLinks = document.querySelectorAll('[data-nav-section]');
+      const spySections = ['home', 'about', 'testimonials']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNav(activeId) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-section') === activeId;
+          link.classList.toggle('bg-white', isMatch);
+          link.classList.toggle('text-brand-navy', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+          link.classList.toggle('text-white/75', !isMatch);
+          link.classList.toggle('font-medium', !isMatch);
+        });
+      }
+
+      function updateScrollSpy() {
+        const markerY = window.innerHeight * 0.38;
+        let current = 'home';
+        for (const sec of spySections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= markerY && rect.bottom > markerY * 0.5) {
+            current = sec.id;
+          }
+        }
+        setActiveNav(current);
+      }
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      window.addEventListener('resize', updateScrollSpy, { passive: true });
+      updateScrollSpy();
+
+      // Placeholder links toast interception
+      document.querySelectorAll('[data-placeholder-file]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const file = link.getAttribute('data-placeholder-file');
+          showToast(`Coming soon — link your ${file} page here`);
+        });
+      });
+
+      // Mobile drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function toggleDrawer(forceClose = false) {
+        const open = forceClose ? false : mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !open);
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileBtn.addEventListener('click', () => toggleDrawer());
+      document.querySelectorAll('[data-mobile-link]').forEach((l) => l.addEventListener('click', () => toggleDrawer(true)));
+
+      /* ---------------------------------------------------------
+         2. Hero 3D Curved Panoramic Product Catalogue
+      --------------------------------------------------------- */
+      const panoStage = document.getElementById('pano-stage');
+      const panoTrack = document.getElementById('pano-track');
+      const panoDots = document.getElementById('pano-dots');
+      const livePill = document.getElementById('live-slide-pill');
+      const skuReadout = document.getElementById('active-sku-readout');
+      const panoAutoplayBtn = document.getElementById('pano-autoplay-btn');
+      const panoPauseIcon = document.getElementById('autoplay-pause-icon');
+      const panoPlayIcon = document.getElementById('autoplay-play-icon');
+
+      const totalItems = CATALOGUE_ITEMS.length;
+      let activeIndex = 0;
+      let currentQvIndex = 0;
+      let heroPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let heroTimer = null;
+
+      const panoCards = CATALOGUE_ITEMS.map((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pano-card group rounded-2xl overflow-hidden border border-brand-periwinkle/25 bg-brand-navy text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ice';
+        btn.setAttribute('aria-label', `${item.sku} ${item.title}`);
+        btn.innerHTML = `
+          <div class="relative w-full h-full overflow-hidden">
+            <img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="window.imgFallback(this, '${item.sku}', '${escapeHtml(item.title)}')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/25 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-brand-navy/80 backdrop-blur-md border border-brand-ice/35 text-[10px] font-semibold tracking-wider text-brand-ice">${item.sku}</span>
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-brand-navy font-semibold text-[11px] shadow-lg">Inspect Spec &rarr;</span>
+            </div>
+            <div class="absolute bottom-12 sm:bottom-14 left-3.5 right-3.5">
+              <div class="font-display font-bold text-sm text-white leading-snug drop-shadow">${escapeHtml(item.title)}</div>
+            </div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          if (idx === activeIndex) openQuickView(idx);
+          else {
+            goToSlide(idx);
+            restartHeroAutoplay();
+          }
+        });
+        panoTrack.appendChild(btn);
+        return btn;
+      });
+
+      const panoDotEls = CATALOGUE_ITEMS.map((item, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'h-1.5 w-2 rounded-full bg-brand-periwinkle/35 transition-all duration-300 hover:bg-brand-periwinkle';
+        d.setAttribute('aria-label', `Slide ${idx + 1}: ${item.title}`);
+        d.addEventListener('click', () => {
+          goToSlide(idx);
+          restartHeroAutoplay();
+        });
+        panoDots.appendChild(d);
+        return d;
+      });
+
+      function circularOffset(idx, active, len) {
+        let diff = idx - active;
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+        return diff;
+      }
+
+      function renderHeroArc() {
+        const vw = window.innerWidth;
+        const isMobile = vw < 640;
+        const isTablet = vw >= 640 && vw < 1024;
+        const cardW = isMobile ? 210 : isTablet ? 215 : 230;
+        const cardH = isMobile ? 295 : isTablet ? 330 : 370;
+        const spacing = isMobile ? 165 : isTablet ? 190 : 215;
+        const maxVisible = isMobile ? 2 : 3;
+
+        panoCards.forEach((card, idx) => {
+          const offset = circularOffset(idx, activeIndex, totalItems);
+          const abs = Math.abs(offset);
+          card.style.width = `${cardW}px`;
+          card.style.height = `${cardH}px`;
+
+          if (abs > maxVisible) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            card.style.zIndex = '0';
+            card.style.transform = `translate(-50%, -50%) translateX(${offset > 0 ? spacing * 4 : -spacing * 4}px) translateZ(140px)`;
+            return;
+          }
+
+          const rotateY = -offset * 9.5;
+          const translateX = offset * spacing;
+          const translateZ = Math.pow(abs, 1.55) * (isMobile ? 22 : 34);
+          const scale = 1 + abs * (isMobile ? 0.01 : 0.025);
+          const brightness = abs === 0 ? 1 : abs === 1 ? 0.88 : abs === 2 ? 0.74 : 0.6;
+
+          card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+          card.style.opacity = abs === 0 ? '1' : abs === 1 ? '0.92' : abs === 2 ? '0.8' : '0.66';
+          card.style.filter = `brightness(${brightness})`;
+          card.style.zIndex = String(abs === 0 ? 18 : 14 - abs * 2);
+          card.style.pointerEvents = 'auto';
+
+          if (abs === 0) {
+            card.style.borderColor = '#abd2fa';
+            card.style.boxShadow = '0 0 0 1px #7692ff, 0 0 40px rgba(118, 146, 255, 0.5), 0 24px 55px rgba(9, 21, 64, 0.9)';
+          } else {
+            card.style.borderColor = 'rgba(118, 146, 255, 0.22)';
+            card.style.boxShadow = '0 18px 36px rgba(9, 21, 64, 0.7)';
+          }
+        });
+
+        panoDotEls.forEach((d, idx) => {
+          d.classList.toggle('w-7', idx === activeIndex);
+          d.classList.toggle('bg-brand-ice', idx === activeIndex);
+          d.classList.toggle('w-2', idx !== activeIndex);
+          d.classList.toggle('bg-brand-periwinkle/35', idx !== activeIndex);
+        });
+
+        const cur = CATALOGUE_ITEMS[activeIndex];
+        const padIdx = String(activeIndex + 1).padStart(2, '0');
+        const padTot = String(totalItems).padStart(2, '0');
+        livePill.textContent = `${padIdx} / ${padTot} Live`;
+        skuReadout.textContent = `${cur.sku} • ${padIdx} / ${padTot}`;
+      }
+
+      function goToSlide(idx) {
+        activeIndex = ((idx % totalItems) + totalItems) % totalItems;
+        renderHeroArc();
+      }
+      function startHeroAutoplay() {
+        stopHeroAutoplay();
+        if (heroPlaying) heroTimer = setInterval(() => goToSlide(activeIndex + 1), 3900);
+      }
+      function stopHeroAutoplay() {
+        if (heroTimer) {
+          clearInterval(heroTimer);
+          heroTimer = null;
+        }
+      }
+      function restartHeroAutoplay() {
+        if (heroPlaying) startHeroAutoplay();
+      }
+
+      panoAutoplayBtn.addEventListener('click', () => {
+        heroPlaying = !heroPlaying;
+        panoAutoplayBtn.setAttribute('aria-pressed', String(heroPlaying));
+        panoPauseIcon.classList.toggle('hidden', !heroPlaying);
+        panoPlayIcon.classList.toggle('hidden', heroPlaying);
+        if (heroPlaying) startHeroAutoplay();
+        else stopHeroAutoplay();
+      });
+
+      document.getElementById('pano-prev').addEventListener('click', () => {
+        goToSlide(activeIndex - 1);
+        restartHeroAutoplay();
+      });
+      document.getElementById('pano-next').addEventListener('click', () => {
+        goToSlide(activeIndex + 1);
+        restartHeroAutoplay();
+      });
+
+      panoStage.addEventListener('mouseenter', stopHeroAutoplay);
+      panoStage.addEventListener('mouseleave', () => {
+        if (heroPlaying) startHeroAutoplay();
+      });
+
+      let heroDragX = null;
+      panoStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#pano-prev, #pano-next')) return;
+        heroDragX = e.clientX;
+        stopHeroAutoplay();
+      });
+      panoStage.addEventListener('pointerup', (e) => {
+        if (heroDragX !== null) {
+          const dx = e.clientX - heroDragX;
+          if (Math.abs(dx) > 45) goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          heroDragX = null;
+        }
+        restartHeroAutoplay();
+      });
+      panoStage.addEventListener('pointercancel', () => {
+        heroDragX = null;
+        restartHeroAutoplay();
+      });
+
+      document.getElementById('hero-product-card').addEventListener('click', () => openQuickView(activeIndex));
+      window.addEventListener('resize', renderHeroArc);
+      renderHeroArc();
+      if (heroPlaying) startHeroAutoplay();
+      else {
+        panoPauseIcon.classList.add('hidden');
+        panoPlayIcon.classList.remove('hidden');
+      }
+
+      /* ---------------------------------------------------------
+         3. Modal Open / Close System
+      --------------------------------------------------------- */
+      const ALL_MODALS = ['quickview-modal', 'review-detail-modal', 'consultation-modal', 'review-modal'];
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        stopHeroAutoplay();
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        restartHeroAutoplay();
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+      ALL_MODALS.forEach((id) => {
+        const modal = document.getElementById(id);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(id);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          toggleDrawer(true);
+          ALL_MODALS.forEach(closeModal);
+          return;
+        }
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        const qvOpen = !document.getElementById('quickview-modal').classList.contains('hidden');
+        if (e.key === 'ArrowRight') {
+          if (qvOpen) openQuickView(currentQvIndex + 1);
+          else {
+            goToSlide(activeIndex + 1);
+            restartHeroAutoplay();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (qvOpen) openQuickView(currentQvIndex - 1);
+          else {
+            goToSlide(activeIndex - 1);
+            restartHeroAutoplay();
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------
+         4. Catalogue Quick-View Modal
+      --------------------------------------------------------- */
+      function openQuickView(idx) {
+        currentQvIndex = ((idx % totalItems) + totalItems) % totalItems;
+        const item = CATALOGUE_ITEMS[currentQvIndex];
+        goToSlide(currentQvIndex);
+
+        const img = document.getElementById('qv-img');
+        delete img.dataset.fallbackApplied;
+        img.onerror = () => window.imgFallback(img, item.sku, item.title);
+        img.src = item.image;
+        img.alt = item.title;
+
+        document.getElementById('qv-sku').textContent = item.sku;
+        document.getElementById('qv-category').textContent = item.category;
+        document.getElementById('qv-title').textContent = item.title;
+        document.getElementById('qv-summary').textContent = item.description;
+        document.getElementById('qv-dimensions').textContent = item.dimensions;
+        document.getElementById('qv-leadtime').textContent = item.leadTime;
+
+        const finishesWrap = document.getElementById('qv-finishes');
+        const finishName = document.getElementById('qv-finish-name');
+        finishesWrap.innerHTML = '';
+        item.finishes.forEach((f, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-8 h-8 rounded-full border-2 transition-all ${i === 0 ? 'ring-2 ring-brand-periwinkle border-white scale-105' : 'border-white/25 hover:border-brand-ice'}`;
+          b.style.backgroundColor = f.hex;
+          b.setAttribute('aria-label', f.name);
+          if (i === 0) finishName.textContent = f.name;
+          b.addEventListener('click', () => {
+            finishName.textContent = f.name;
+            finishesWrap.querySelectorAll('button').forEach((other) => {
+              other.classList.remove('ring-2', 'ring-brand-periwinkle', 'border-white', 'scale-105');
+              other.classList.add('border-white/25');
+            });
+            b.classList.add('ring-2', 'ring-brand-periwinkle', 'border-white', 'scale-105');
+            b.classList.remove('border-white/25');
+          });
+          finishesWrap.appendChild(b);
+        });
+
+        openModal('quickview-modal');
+      }
+
+      document.getElementById('qv-prev').addEventListener('click', () => openQuickView(currentQvIndex - 1));
+      document.getElementById('qv-next').addEventListener('click', () => openQuickView(currentQvIndex + 1));
+      document.getElementById('qv-quote-btn').addEventListener('click', () => {
+        const item = CATALOGUE_ITEMS[currentQvIndex];
+        closeModal('quickview-modal');
+        document.getElementById('c-type').value = 'Bespoke Catalogue Item';
+        document.getElementById('c-ref').value = `${item.sku} — ${item.title}`;
+        document.getElementById('consult-form-wrap').classList.remove('hidden');
+        document.getElementById('consult-success').classList.add('hidden');
+        openModal('consultation-modal');
+      });
+
+      /* ---------------------------------------------------------
+         5. Dual-Row Opposite-Direction 3D Curved Moving Reviews
+      --------------------------------------------------------- */
+      const reviewsStage = document.getElementById('reviews-stage');
+      const totalReviewsCountEl = document.getElementById('totalReviewsCount');
+      const avgRatingDisplay = document.getElementById('avgRatingDisplay');
+      const playToggleBtn = document.getElementById('reviews-play-toggle');
+      const reviewsPauseIcon = document.getElementById('reviews-pause-icon');
+      const reviewsPlayIcon = document.getElementById('reviews-play-icon');
+      const reviewsPlayLabel = document.getElementById('reviews-play-label');
+
+      let activeReviewFilter = 'all';
+      let reviewsGlobalPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let reviewsInView = true;
+      let totalVerifiedCount = 184;
+      let ratingCounts = { 5: 169, 4: 11, 3: 4, 2: 0, 1: 0 };
+
+      function updateRatingStatsUI() {
+        totalReviewsCountEl.textContent = String(totalVerifiedCount);
+        const weighted = 5 * ratingCounts[5] + 4 * ratingCounts[4] + 3 * ratingCounts[3] + 2 * ratingCounts[2] + 1 * ratingCounts[1];
+        const avg = (weighted / totalVerifiedCount).toFixed(1);
+        avgRatingDisplay.textContent = avg;
+
+        [5, 4, 3, 2, 1].forEach((s) => {
+          const pct = Math.round((ratingCounts[s] / totalVerifiedCount) * 100);
+          const bar = document.querySelector(`[data-bar-star="${s}"]`);
+          const lbl = document.querySelector(`[data-pct-star="${s}"]`);
+          if (bar) bar.style.width = `${pct}%`;
+          if (lbl) lbl.textContent = `${pct}%`;
+        });
+      }
+
+      /* 5 Distinct Editorial Card Archetypes */
+      function createReviewCardEl(rv) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.reviewId = rv.id;
+
+        const baseCls =
+          'moving-review-card text-left rounded-3xl backdrop-blur-xl border border-brand-periwinkle/25 hover:border-brand-ice/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-ice flex flex-col justify-between overflow-hidden shadow-glass';
+
+        if (rv.size === 'wide') {
+          card.className = `${baseCls} relative w-[410px] sm:w-[495px] min-h-[228px] p-6 sm:p-7 bg-gradient-to-br from-brand-cobalt/25 via-[#0e1d58]/85 to-brand-navy/95`;
+          card.innerHTML = `
+            <span class="pointer-events-none select-none absolute -top-4 right-5 font-display text-[120px] leading-none text-brand-periwinkle/20 font-bold" aria-hidden="true">&rdquo;</span>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="px-3 py-1 rounded-full bg-brand-ice/10 border border-brand-periwinkle/30 text-[10px] font-semibold uppercase tracking-wider text-brand-ice">${escapeHtml(rv.category)} &bull; ${escapeHtml(rv.scope || 'Commission')}</span>
+                <div class="flex items-center gap-0.5">${renderStars(rv.rating, 'w-3.5 h-3.5')}</div>
+              </div>
+              <p class="font-display font-semibold text-base sm:text-lg text-white leading-snug pr-4">&ldquo;${escapeHtml(rv.quote)}&rdquo;</p>
+            </div>
+            <div class="relative z-10 mt-5 pt-4 border-t border-brand-periwinkle/15 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-cobalt to-brand-periwinkle flex items-center justify-center font-bold text-xs text-white">${escapeHtml(rv.initials)}</div>
+                <div>
+                  <div class="text-sm font-semibold text-white">${escapeHtml(rv.name)}</div>
+                  <div class="text-xs text-brand-ice/75">${escapeHtml(rv.city)} &bull; ${escapeHtml(rv.year)}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-brand-ice/80">Read &rarr;</span>
+            </div>
+          `;
+        } else if (rv.size === 'tall') {
+          card.className = `${baseCls} w-[275px] sm:w-[315px] min-h-[278px] bg-[#0e1d58]/80`;
+          const photoUrl = rv.image || 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80';
+          card.innerHTML = `
+            <div class="relative w-full h-28 overflow-hidden bg-brand-navy shrink-0">
+              <img src="${photoUrl}" alt="${escapeHtml(rv.scope)}" class="w-full h-full object-cover" onerror="window.imgFallback(this, '${escapeHtml(rv.city.toUpperCase())}', '${escapeHtml(rv.category)}')" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0e1d58] via-brand-navy/25 to-transparent"></div>
+              <span class="absolute top-2.5 left-3 px-2.5 py-0.5 rounded-full bg-brand-navy/85 border border-brand-ice/35 text-[10px] font-semibold text-brand-ice">${escapeHtml(rv.category)}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-0.5 mb-2">${renderStars(rv.rating, 'w-3.5 h-3.5')}</div>
+                <p class="text-xs sm:text-[13px] text-white/90 leading-relaxed">&ldquo;${escapeHtml(rv.quote)}&rdquo;</p>
+              </div>
+              <div class="pt-3 border-t border-brand-periwinkle/15 flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-cobalt to-brand-periwinkle flex items-center justify-center font-bold text-[11px] text-white">${escapeHtml(rv.initials)}</div>
+                <div class="leading-tight">
+                  <div class="text-xs font-semibold text-white">${escapeHtml(rv.name)}</div>
+                  <div class="text-[11px] text-brand-ice/70">${escapeHtml(rv.city)} &bull; ${escapeHtml(rv.year)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (rv.size === 'medium') {
+          card.className = `${baseCls} w-[335px] sm:w-[385px] min-h-[205px] p-5 sm:p-6 bg-[#0e1d58]/72`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-0.5">${renderStars(rv.rating, 'w-3.5 h-3.5')}</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-cobalt/35 border border-brand-periwinkle/25 text-[10px] font-medium text-brand-ice">${escapeHtml(rv.category)}</span>
+              </div>
+              <p class="text-sm text-white/90 leading-relaxed">&ldquo;${escapeHtml(rv.quote)}&rdquo;</p>
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-brand-periwinkle/15 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-cobalt to-brand-periwinkle flex items-center justify-center font-bold text-xs text-white">${escapeHtml(rv.initials)}</div>
+              <div class="leading-tight">
+                <div class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(rv.name)}</div>
+                <div class="text-[11px] text-brand-ice/75">${escapeHtml(rv.city)} &bull; ${escapeHtml(rv.year)}</div>
+              </div>
+            </div>
+          `;
+        } else if (rv.size === 'compact') {
+          card.className = `${baseCls} w-[265px] sm:w-[295px] min-h-[166px] p-4 sm:p-5 bg-brand-navy/85`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-0.5">${renderStars(rv.rating, 'w-3 h-3')}</div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-periwinkle/15 text-brand-ice font-medium">${escapeHtml(rv.category)}</span>
+              </div>
+              <p class="text-xs sm:text-[13px] font-medium text-white/90 leading-snug">&ldquo;${escapeHtml(rv.quote)}&rdquo;</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-brand-periwinkle/15 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-white">${escapeHtml(rv.name)}</span>
+              <span class="text-brand-ice/70">${escapeHtml(rv.city)}</span>
+            </div>
+          `;
+        } else {
+          // mini
+          card.className = `${baseCls} w-[232px] sm:w-[258px] min-h-[148px] p-4 bg-gradient-to-br from-brand-cobalt/30 to-brand-navy/90`;
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-0.5 mb-2.5">${renderStars(rv.rating, 'w-4 h-4')}</div>
+              <p class="font-display font-semibold text-xs sm:text-sm text-white leading-snug">&ldquo;${escapeHtml(rv.quote)}&rdquo;</p>
+            </div>
+            <div class="mt-3 text-[11px] text-brand-ice/80 font-medium">${escapeHtml(rv.name)} &bull; ${escapeHtml(rv.city)}</div>
+          `;
+        }
+        return card;
+      }
+
+      const rowStates = [
+        {
+          id: 1,
+          viewport: document.getElementById('review-row-1-viewport'),
+          track: document.getElementById('review-row-1-track'),
+          groupA: document.getElementById('review-row-1-group-a'),
+          groupB: document.getElementById('review-row-1-group-b'),
+          dir: -1, // Right -> Left
+          baseSpeed: 46,
+          currentSpeed: 46,
+          rowSign: -1, // Sweeps gently upward at edges
+          offset: 0,
+          halfWidth: 1,
+          hovered: false,
+          dragging: false,
+          dragStartX: 0,
+          dragStartOffset: 0,
+          movedDist: 0,
+          cardsMeta: [],
+        },
+        {
+          id: 2,
+          viewport: document.getElementById('review-row-2-viewport'),
+          track: document.getElementById('review-row-2-track'),
+          groupA: document.getElementById('review-row-2-group-a'),
+          groupB: document.getElementById('review-row-2-group-b'),
+          dir: 1, // Left -> Right
+          baseSpeed: 41,
+          currentSpeed: 41,
+          rowSign: 1, // Sweeps gently downward at edges
+          offset: 0,
+          halfWidth: 1,
+          hovered: false,
+          dragging: false,
+          dragStartX: 0,
+          dragStartOffset: 0,
+          movedDist: 0,
+          cardsMeta: [],
+        },
+      ];
+
+      function cacheRowMetrics(state) {
+        state.halfWidth = Math.max(1, state.groupA.offsetWidth);
+        state.cardsMeta = [];
+        const allCards = state.track.querySelectorAll('.moving-review-card');
+        allCards.forEach((el) => {
+          const isB = el.parentElement === state.groupB;
+          const relCenter = el.offsetLeft + el.offsetWidth / 2 + (isB ? state.halfWidth : 0);
+          state.cardsMeta.push({ el, relCenter, isFocal: false });
+        });
+      }
+
+      function buildReviewRows() {
+        const filtered =
+          activeReviewFilter === 'all'
+            ? REVIEWS
+            : REVIEWS.filter((r) => r.category === activeReviewFilter);
+
+        let row1Items = filtered.filter((r) => r.row === 1);
+        let row2Items = filtered.filter((r) => r.row === 2);
+
+        // If a category filter leaves a row thin, split filtered evenly across both rows
+        if (activeReviewFilter !== 'all') {
+          row1Items = [];
+          row2Items = [];
+          filtered.forEach((item, idx) => {
+            if (idx % 2 === 0) row1Items.push(item);
+            else row2Items.push(item);
+          });
+          if (!row2Items.length && row1Items.length) row2Items = [...row1Items];
+        }
+
+        const minGroupWidth = window.innerWidth + 460;
+
+        [
+          { state: rowStates[0], items: row1Items },
+          { state: rowStates[1], items: row2Items },
+        ].forEach(({ state, items }) => {
+          state.groupA.innerHTML = '';
+          state.groupB.innerHTML = '';
+          if (!items.length) return;
+
+          // Repeat items inside groupA until wider than viewport + buffer (zero empty voids)
+          let safety = 0;
+          do {
+            items.forEach((rv) => state.groupA.appendChild(createReviewCardEl(rv)));
+            safety++;
+          } while (state.groupA.scrollWidth < minGroupWidth && safety < 6);
+
+          // Mirror groupA exactly into groupB for seamless modulo wrap
+          Array.from(state.groupA.children).forEach((node) => {
+            const clone = node.cloneNode(true);
+            state.groupB.appendChild(clone);
+          });
+
+          // Bind click-to-open Review Detail Modal (respecting drag threshold)
+          state.track.querySelectorAll('.moving-review-card').forEach((card) => {
+            card.addEventListener('click', () => {
+              if (state.movedDist > 6) return;
+              const found = REVIEWS.find((r) => r.id === card.dataset.reviewId);
+              if (found) openReviewDetail(found);
+            });
+          });
+
+          requestAnimationFrame(() => {
+            cacheRowMetrics(state);
+            state.offset = state.dir > 0 ? state.halfWidth * 0.45 : 0;
+          });
+        });
+      }
+
+      // Attach pointer drag/swipe + hover pause listeners per row
+      rowStates.forEach((state) => {
+        state.viewport.addEventListener('mouseenter', () => {
+          state.hovered = true;
+        });
+        state.viewport.addEventListener('mouseleave', () => {
+          state.hovered = false;
+        });
+        state.viewport.addEventListener('pointerdown', (e) => {
+          state.dragging = true;
+          state.movedDist = 0;
+          state.dragStartX = e.clientX;
+          state.dragStartOffset = state.offset;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!state.dragging) return;
+          const dx = e.clientX - state.dragStartX;
+          state.movedDist = Math.max(state.movedDist, Math.abs(dx));
+          state.offset = state.dragStartOffset - dx;
+        });
+        window.addEventListener('pointerup', () => {
+          if (state.dragging) state.dragging = false;
+        });
+      });
+
+      // Pause/Resume global toggle
+      function syncPlayToggleUI() {
+        playToggleBtn.setAttribute('aria-pressed', String(reviewsGlobalPlaying));
+        reviewsPauseIcon.classList.toggle('hidden', !reviewsGlobalPlaying);
+        reviewsPlayIcon.classList.toggle('hidden', reviewsGlobalPlaying);
+        reviewsPlayLabel.textContent = reviewsGlobalPlaying ? 'Pause' : 'Resume';
+      }
+      playToggleBtn.addEventListener('click', () => {
+        reviewsGlobalPlaying = !reviewsGlobalPlaying;
+        syncPlayToggleUI();
+      });
+      syncPlayToggleUI();
+
+      // Category Filter Pills
+      const reviewFilterPills = document.querySelectorAll('.review-filter-pill');
+      function setReviewFilter(filter) {
+        activeReviewFilter = filter;
+        reviewFilterPills.forEach((p) => {
+          const match = p.getAttribute('data-filter') === filter;
+          p.classList.toggle('bg-white', match);
+          p.classList.toggle('text-brand-navy', match);
+          p.classList.toggle('font-semibold', match);
+          p.classList.toggle('bg-brand-navy/70', !match);
+          p.classList.toggle('text-brand-ice', !match);
+          p.classList.toggle('border', !match);
+          p.classList.toggle('border-brand-periwinkle/25', !match);
+        });
+        buildReviewRows();
+      }
+      reviewFilterPills.forEach((p) => p.addEventListener('click', () => setReviewFilter(p.getAttribute('data-filter'))));
+
+      // Pause rAF when offscreen
+      if ('IntersectionObserver' in window) {
+        const revIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              reviewsInView = en.isIntersecting;
+            });
+          },
+          { threshold: 0.05 }
+        );
+        revIO.observe(reviewsStage);
+      }
+
+      // 60fps GPU-Composited Dual-Row Curved Arc Animation Loop
+      let lastTs = performance.now();
+      function animateReviewRows(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (reviewsInView) {
+          const vw = window.innerWidth;
+          const stageCenterX = vw / 2;
+          const maxRadius = Math.max(460, vw * 0.62);
+
+          rowStates.forEach((state) => {
+            const targetSpeed = reviewsGlobalPlaying && !state.hovered && !state.dragging ? state.baseSpeed * state.dir : 0;
+            state.currentSpeed += (targetSpeed - state.currentSpeed) * 0.1;
+
+            if (!state.dragging) {
+              state.offset -= state.currentSpeed * dt;
+            }
+
+            // Strictly wrap modulo halfWidth
+            const hw = state.halfWidth || 1;
+            state.offset = ((state.offset % hw) + hw) % hw;
+            state.track.style.transform = `translate3d(${-state.offset}px, 0, 0)`;
+
+            // Apply real-time concave 3D arc math to cached card positions (zero layout thrash)
+            for (let i = 0; i < state.cardsMeta.length; i++) {
+              const meta = state.cardsMeta[i];
+              const cardCenterX = meta.relCenter - state.offset;
+              const rawNorm = (cardCenterX - stageCenterX) / maxRadius;
+              const norm = Math.max(-1.25, Math.min(1.25, rawNorm));
+              const absN = Math.abs(norm);
+
+              if (absN > 1.24) continue;
+
+              const rotateY = -norm * 15;
+              const translateZ = Math.pow(absN, 1.55) * 26;
+              const translateY = state.rowSign * Math.pow(norm, 2) * 9;
+              const scale = 1 - Math.min(absN, 1.2) * 0.045;
+
+              meta.el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+              const shouldFocal = absN < 0.24;
+              if (shouldFocal !== meta.isFocal) {
+                meta.isFocal = shouldFocal;
+                meta.el.classList.toggle('is-focal', shouldFocal);
+              }
+            }
+          });
+        }
+        requestAnimationFrame(animateReviewRows);
+      }
+
+      buildReviewRows();
+      window.addEventListener('resize', () => {
+        rowStates.forEach(cacheRowMetrics);
+      });
+      requestAnimationFrame(animateReviewRows);
+
+      /* ---------------------------------------------------------
+         6. Review Detail Modal
+      --------------------------------------------------------- */
+      let activeDetailCategory = 'Residential';
+      function openReviewDetail(rv) {
+        activeDetailCategory = rv.category || 'Residential';
+        const photoWrap = document.getElementById('rd-photo-wrap');
+        const photoImg = document.getElementById('rd-photo');
+        if (rv.image) {
+          photoWrap.classList.remove('hidden');
+          delete photoImg.dataset.fallbackApplied;
+          photoImg.onerror = () => window.imgFallback(photoImg, rv.city.toUpperCase(), rv.category);
+          photoImg.src = rv.image;
+          photoImg.alt = rv.scope || rv.category;
+        } else {
+          photoWrap.classList.add('hidden');
+        }
+        document.getElementById('rd-category').textContent = rv.category;
+        document.getElementById('rd-stars').innerHTML = renderStars(rv.rating, 'w-5 h-5');
+        document.getElementById('rd-quote').textContent = `“${rv.quote}”`;
+        document.getElementById('rd-initials').textContent = rv.initials;
+        document.getElementById('rd-author').textContent = rv.name;
+        document.getElementById('rd-meta').textContent = `${rv.city} • ${rv.year}`;
+        document.getElementById('rd-scope').textContent = rv.scope || '';
+        openModal('review-detail-modal');
+      }
+
+      document.getElementById('rd-consult-btn').addEventListener('click', () => {
+        closeModal('review-detail-modal');
+        document.getElementById('c-type').value = activeDetailCategory;
+        document.getElementById('c-ref').value = `Similar to ${activeDetailCategory} review`;
+        document.getElementById('consult-form-wrap').classList.remove('hidden');
+        document.getElementById('consult-success').classList.add('hidden');
+        openModal('consultation-modal');
+      });
+
+      /* ---------------------------------------------------------
+         7. Write a Review Modal (Live Prepend to Row 1)
+      --------------------------------------------------------- */
+      document.querySelectorAll('[data-open-review-modal]').forEach((b) => {
+        b.addEventListener('click', () => openModal('review-modal'));
+      });
+
+      let chosenStars = 5;
+      const starBtns = document.querySelectorAll('.star-btn');
+      function setStarPicker(n) {
+        chosenStars = n;
+        starBtns.forEach((b) => {
+          const val = Number(b.getAttribute('data-star'));
+          b.classList.toggle('text-brand-ice', val <= n);
+          b.classList.toggle('text-brand-periwinkle/30', val > n);
+        });
+      }
+      starBtns.forEach((b) => b.addEventListener('click', () => setStarPicker(Number(b.getAttribute('data-star')))));
+
+      const reviewForm = document.getElementById('review-form');
+      const reviewErr = document.getElementById('review-error');
+      reviewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('r-name').value.trim();
+        const city = document.getElementById('r-city').value.trim();
+        const category = document.getElementById('r-category').value;
+        const scope = document.getElementById('r-scope').value.trim() || `${category} Commission`;
+        const size = document.getElementById('r-size').value || 'wide';
+        const quote = document.getElementById('r-quote').value.trim();
+
+        if (!name || !city || !quote) {
+          reviewErr.classList.remove('hidden');
+          return;
+        }
+        reviewErr.classList.add('hidden');
+
+        const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+        REVIEWS.unshift({
+          id: 'rv-user-' + Date.now(),
+          row: 1,
+          size,
+          name,
+          initials,
+          city,
+          year: '2026',
+          category,
+          scope,
+          rating: chosenStars,
+          quote,
+        });
+
+        totalVerifiedCount += 1;
+        ratingCounts[chosenStars] = (ratingCounts[chosenStars] || 0) + 1;
+        updateRatingStatsUI();
+
+        setReviewFilter('all');
+        reviewForm.reset();
+        setStarPicker(5);
+        closeModal('review-modal');
+        showToast('Thank you! Your review is now live on the showcase.');
+      });
+
+      /* ---------------------------------------------------------
+         8. Consultation Modal Submission
+      --------------------------------------------------------- */
+      document.querySelectorAll('[data-open-consultation]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleDrawer(true);
+          document.getElementById('consult-form-wrap').classList.remove('hidden');
+          document.getElementById('consult-success').classList.add('hidden');
+          openModal('consultation-modal');
+        });
+      });
+
+      const consultForm = document.getElementById('consultation-form');
+      const consultErr = document.getElementById('consult-error');
+      consultForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const contact = document.getElementById('c-contact').value.trim();
+        if (!name || !contact) {
+          consultErr.classList.remove('hidden');
+          return;
+        }
+        consultErr.classList.add('hidden');
+        consultForm.reset();
+        document.getElementById('consult-form-wrap').classList.add('hidden');
+        document.getElementById('consult-success').classList.remove('hidden');
+        showToast('Consultation request received — callback within 24 hours.');
+      });
+
+      /* ---------------------------------------------------------
+         9. Scroll Reveal
+      --------------------------------------------------------- */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add('is-visible');
+                obs.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach((r) => revObs.observe(r));
+      } else {
+        reveals.forEach((r) => r.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
